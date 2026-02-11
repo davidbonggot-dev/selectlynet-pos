@@ -1,52 +1,159 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { useEffect, useState } from 'react';
+import '@/App.css';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import SellerDashboard from './pages/SellerDashboard';
+import StoreForm from './pages/StoreForm';
+import ProductList from './pages/ProductList';
+import ProductForm from './pages/ProductForm';
+import POSInterface from './pages/POSInterface';
+import Reports from './pages/Reports';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminSellers from './pages/AdminSellers';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+export const API = `${BACKEND_URL}/api`;
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+function ProtectedRoute({ children, requiredRole }) {
+  const token = localStorage.getItem('token');
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
 
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+  if (requiredRole && user.role !== requiredRole) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
 
 function App() {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setUser(null);
+    window.location.href = '/login';
+  };
+
   return (
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/login" element={<Login setUser={setUser} />} />
+          <Route path="/register" element={<Register setUser={setUser} />} />
+          
+          <Route
+            path="/seller/dashboard"
+            element={
+              <ProtectedRoute requiredRole="seller">
+                <SellerDashboard user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/seller/stores/new"
+            element={
+              <ProtectedRoute requiredRole="seller">
+                <StoreForm user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/seller/stores/:storeId/edit"
+            element={
+              <ProtectedRoute requiredRole="seller">
+                <StoreForm user={user} onLogout={handleLogout} isEdit />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/seller/stores/:storeId/products"
+            element={
+              <ProtectedRoute requiredRole="seller">
+                <ProductList user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/seller/stores/:storeId/products/new"
+            element={
+              <ProtectedRoute requiredRole="seller">
+                <ProductForm user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/seller/stores/:storeId/products/:productId/edit"
+            element={
+              <ProtectedRoute requiredRole="seller">
+                <ProductForm user={user} onLogout={handleLogout} isEdit />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/seller/stores/:storeId/pos"
+            element={
+              <ProtectedRoute requiredRole="seller">
+                <POSInterface user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/seller/stores/:storeId/reports"
+            element={
+              <ProtectedRoute requiredRole="seller">
+                <Reports user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          
+          <Route
+            path="/admin/dashboard"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminDashboard user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/sellers"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminSellers user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          
+          <Route
+            path="/"
+            element={
+              user ? (
+                user.role === 'seller' ? (
+                  <Navigate to="/seller/dashboard" replace />
+                ) : (
+                  <Navigate to="/admin/dashboard" replace />
+                )
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
         </Routes>
       </BrowserRouter>
+      <Toaster position="top-right" richColors />
     </div>
   );
 }

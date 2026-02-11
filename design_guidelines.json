@@ -1,0 +1,225 @@
+{
+  "brand_identity": {
+    "name": "SelectlyNet POS",
+    "ethos": "The Cockpit for Commerce. Fast, Tactical, Crystal Clear.",
+    "archetype": "Swiss High-Contrast + Performance Pro",
+    "theme_strategy": "light-preferred-with-dark-toggle",
+    "colors": {
+      "primary": {
+        "DEFAULT": "#4F46E5",
+        "foreground": "#FFFFFF",
+        "hover": "#4338CA",
+        "active": "#3730A3"
+      },
+      "action": {
+        "DEFAULT": "#F97316",
+        "foreground": "#FFFFFF",
+        "hover": "#EA580C",
+        "description": "Use specifically for POS 'Add to Cart' and 'Checkout' actions"
+      },
+      "background": {
+        "DEFAULT": "#FFFFFF",
+        "secondary": "#F9FAFB",
+        "tertiary": "#F3F4F6"
+      },
+      "surface": {
+        "card": "#FFFFFF",
+        "popover": "#FFFFFF",
+        "modal": "#FFFFFF"
+      },
+      "text": {
+        "primary": "#0f172a",
+        "secondary": "#475569",
+        "muted": "#94a3b8",
+        "on_primary": "#FFFFFF"
+      },
+      "border": {
+        "DEFAULT": "#E2E8F0",
+        "subtle": "#F1F5F9",
+        "strong": "#CBD5E1"
+      },
+      "status": {
+        "success": "#10B981",
+        "warning": "#F59E0B",
+        "error": "#EF4444",
+        "info": "#3B82F6"
+      }
+    },
+    "typography": {
+      "headings": {
+        "family": "Chivo, sans-serif",
+        "weights": ["400", "700", "900"],
+        "description": "Use for all page titles, card headers, and marketing text."
+      },
+      "body": {
+        "family": "Public Sans, sans-serif",
+        "weights": ["400", "500", "600"],
+        "description": "Use for general UI text, labels, and inputs. Excellent legibility at small sizes."
+      },
+      "data": {
+        "family": "JetBrains Mono, monospace",
+        "weights": ["400", "500"],
+        "description": "MANDATORY for all Prices, SKUs, Stock Counts, and Tabular Data."
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=Public+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      ]
+    }
+  },
+  "layout_strategy": {
+    "spacing_scale": "fluid-tailwind",
+    "container_padding": {
+      "mobile": "p-4",
+      "tablet": "p-8",
+      "desktop": "p-12"
+    },
+    "dashboard_grid": {
+      "type": "bento-grid",
+      "specs": "grid grid-cols-1 md:grid-cols-12 gap-6",
+      "zones": {
+        "stats_overview": "col-span-12 md:col-span-12 lg:col-span-12",
+        "main_chart": "col-span-12 md:col-span-8 lg:col-span-8 row-span-2",
+        "activity_feed": "col-span-12 md:col-span-4 lg:col-span-4 row-span-2",
+        "quick_actions": "col-span-6 md:col-span-3 lg:col-span-3"
+      }
+    },
+    "pos_interface": {
+      "type": "split-screen",
+      "specs": "h-[calc(100vh-theme(spacing.16))] overflow-hidden",
+      "left_panel": {
+        "role": "Product Catalog",
+        "width": "w-full md:w-2/3 lg:w-3/4",
+        "style": "bg-gray-50/50 p-6 overflow-y-auto"
+      },
+      "right_panel": {
+        "role": "Cart & Checkout",
+        "width": "w-full md:w-1/3 lg:w-1/4",
+        "style": "bg-white border-l border-border flex flex-col shadow-xl z-20"
+      }
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "bg-white border border-border rounded-xl",
+      "hover": "hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:border-primary/20 transition-all duration-300",
+      "padding": "p-6"
+    },
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 h-10 px-4 py-2 rounded-lg font-medium transition-transform active:scale-95",
+      "action": "bg-action text-action-foreground shadow-sm hover:bg-action/90 h-12 px-6 rounded-lg font-bold uppercase tracking-wide transition-transform active:scale-95",
+      "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 rounded-lg",
+      "ghost": "hover:bg-accent hover:text-accent-foreground h-10 px-4 rounded-lg"
+    },
+    "inputs": {
+      "style": "flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+      "active_effect": "focus:border-primary focus:ring-primary/20"
+    },
+    "tables": {
+      "header": "bg-gray-50/50 text-xs uppercase tracking-wider font-semibold text-gray-500",
+      "row": "border-b border-gray-100 hover:bg-gray-50/50 transition-colors",
+      "cell": "py-4 px-4 text-sm"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "usage": "Sticky headers, Cart Overlay, Toast Notifications",
+      "classes": "bg-white/80 backdrop-blur-md border-b border-white/20"
+    },
+    "micro_interactions": {
+      "card_lift": "hover:-translate-y-1 transition-transform duration-300",
+      "button_press": "active:scale-95 transition-transform duration-100"
+    },
+    "shadows": {
+      "soft": "shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
+      "medium": "shadow-[0_8px_24px_rgba(0,0,0,0.08)]",
+      "sharp": "shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+    }
+  },
+  "motion": {
+    "reduced_motion": "respect-media-query",
+    "page_transition": {
+      "initial": { "opacity": 0, "y": 10 },
+      "animate": { "opacity": 1, "y": 0 },
+      "exit": { "opacity": 0, "y": -10 },
+      "transition": { "duration": 0.3, "ease": "easeOut" }
+    },
+    "stagger": {
+      "container": {
+        "hidden": { "opacity": 0 },
+        "show": {
+          "opacity": 1,
+          "transition": {
+            "staggerChildren": 0.05
+          }
+        }
+      },
+      "item": {
+        "hidden": { "opacity": 0, "y": 20 },
+        "show": { "opacity": 1, "y": 0 }
+      }
+    }
+  },
+  "image_urls": {
+    "products": [
+      {
+        "url": "https://images.unsplash.com/photo-1682764330940-5802113eaaa4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwcmV0YWlsJTIwcHJvZHVjdCUyMHBob3RvZ3JhcGh5JTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MDc4NjQwOXww&ixlib=rb-4.1.0&q=85",
+        "category": "Home & Decor",
+        "alt": "Minimalist Candle and Flowers"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1754593656047-c46db5ead9dc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwcmV0YWlsJTIwcHJvZHVjdCUyMHBob3RvZ3JhcGh5JTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MDc4NjQwOXww&ixlib=rb-4.1.0&q=85",
+        "category": "Kitchenware",
+        "alt": "White Ceramic Cup"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1683290016699-cffb29c74e18?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwcmV0YWlsJTIwcHJvZHVjdCUyMHBob3RvZ3JhcGh5JTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MDc4NjQwOXww&ixlib=rb-4.1.0&q=85",
+        "category": "Decor",
+        "alt": "Glass Vase with Daisies"
+      }
+    ],
+    "users": [
+      {
+        "url": "https://images.unsplash.com/photo-1762522927402-f390672558d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGhlYWRzaG90JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcwNzg2NDEwfDA&ixlib=rb-4.1.0&q=85",
+        "category": "Admin",
+        "alt": "Male Admin User"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1689600944138-da3b150d9cb8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGhlYWRzaG90JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcwNzg2NDEwfDA&ixlib=rb-4.1.0&q=85",
+        "category": "Seller",
+        "alt": "Female Seller User"
+      }
+    ],
+    "placeholders": {
+      "store_logo": "https://placehold.co/100x100/4F46E5/FFFFFF?text=Store",
+      "product_empty": "https://placehold.co/400x400/F3F4F6/9CA3AF?text=No+Image"
+    }
+  },
+  "instructions_to_main_agent": [
+    "IMPORTANT: Implement 'AI Smart Product Image Detection' using a lightweight backend library (e.g., 'imagehash' or 'opencv') to compare uploaded image fingerprints. If full AI is too complex for MVP, implement a robust hash comparison.",
+    "The POS Interface MUST be touch-friendly. Buttons in the POS view should be at least 48px height.",
+    "Use 'Recharts' for all analytics graphs. Style them to match the 'Obsidian' and 'Indigo' palette (no default colors).",
+    "For the Seller Dashboard, use a Bento Grid layout. Do not just stack cards vertically.",
+    "Authentication: Use standard JWT flow but ensure the Login page is a 'Split Layout' (Image on Left, Form on Right).",
+    "Ensure 'JetBrains Mono' is used for ALL pricing and stock numbers. This is critical for readability.",
+    "Do NOT use generic 'alert' boxes. Use 'Sonner' for all notifications (toasts).",
+    "For Date Pickers, use the Shadcn 'Calendar' component. Do not use native browser inputs.",
+    "Ensure the 'Action' color (#F97316) is ONLY used for conversion actions (Checkout, Pay, Add to Cart). Do not use it for navigation.",
+    "If shadcn components are missing (e.g. Card, Button), install them or build them using the 'components' specs provided above."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors: separates good from extraordinary.",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use 'sonner' for toasts"
+  ]
+}

@@ -101,15 +101,25 @@ export default function POSInterface({ user, onLogout }) {
         payment_method: 'cash'
       };
 
-      await axios.post(`${API}/sales`, saleData, {
+      const response = await axios.post(`${API}/sales`, saleData, {
         headers: { Authorization: `Bearer ${token}` }
       });
 
-      toast.success('Sale completed successfully!');
-      setCart([]);
-      fetchProducts();
+      if (response.status === 200) {
+        toast.success(`Sale completed! Total: $${getTotal().toFixed(2)}`);
+        setCart([]);
+        await fetchProducts();
+      }
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Checkout failed');
+      console.error('Checkout error:', error);
+      if (error.response?.status === 401) {
+        toast.error('Session expired. Please login again.');
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/login';
+      } else {
+        toast.error(error.response?.data?.detail || 'Checkout failed. Please try again.');
+      }
     } finally {
       setProcessing(false);
     }

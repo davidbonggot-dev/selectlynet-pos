@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import '@/App.css';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'sonner';
+import axios from 'axios';
+import { toast } from 'sonner';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import SellerDashboard from './pages/SellerDashboard';
@@ -15,6 +17,20 @@ import AdminSellers from './pages/AdminSellers';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND_URL}/api`;
+
+// Global axios interceptor for session management
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401 && window.location.pathname !== '/login' && window.location.pathname !== '/register') {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      toast.error('Session expired. Please login again.');
+      window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);
 
 function ProtectedRoute({ children, requiredRole }) {
   const token = localStorage.getItem('token');

@@ -25,7 +25,7 @@ export default function Login({ setUser }) {
       localStorage.setItem('user', JSON.stringify(user));
       setUser(user);
 
-      toast.success('Login successful!');
+      toast.success(`Welcome back, ${user.full_name}!`);
 
       if (user.role === 'seller') {
         navigate('/seller/dashboard');
@@ -33,7 +33,9 @@ export default function Login({ setUser }) {
         navigate('/admin/dashboard');
       }
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Login failed');
+      console.error('Login error:', error);
+      const errorMessage = error.response?.data?.detail || 'Login failed. Please try again.';
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }
